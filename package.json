@@ -1,0 +1,13 @@
+{
+  "name": "greek-learning",
+  "private": true,
+  "description": "Инструменты для генерации озвучки; сам сайт статический и сборки не требует",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "audio": "node tools/gen-audio.cjs",
+    "audio:check": "node tools/gen-audio.cjs --check"
+  },
+  "devDependencies": {
+    "msedge-tts": "^2.1.1"
+  }
+}
