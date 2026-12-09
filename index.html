@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Греческий язык — Уроки и тренажёры</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fc;
+      --ink: #172336;
+      --muted: #5a6a82;
+      --border: #dce5f2;
+      --aegean: #1558b0;
+      --aegean-dark: #0e3f82;
+      --aegean-light: #e6f0ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(21, 88, 176, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--aegean-dark), var(--aegean));
+      color: #fff;
+      padding: 2.3rem 1.25rem 2.1rem;
+      border-bottom: 4px solid #7ab3ff;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 65ch;
+      font-size: 1.02rem;
+    }
+
+    main {
+      flex: 1;
+      padding: 1.85rem 1.25rem 3rem;
+      width: 100%;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: 1.22rem;
+      color: var(--aegean-dark);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.3rem 1.35rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--aegean);
+      box-shadow: 0 10px 28px rgba(21, 88, 176, 0.14);
+    }
+
+    .lesson-card.planned {
+      opacity: 0.72;
+      box-shadow: none;
+      cursor: default;
+      background: #fbfcfe;
+    }
+
+    .lesson-card.planned:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lesson-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--aegean);
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status-pill.soon {
+      background: #eef2f7;
+      color: var(--muted);
+    }
+
+    .lesson-card h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    .lesson-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .lesson-cta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--aegean);
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">Νέα Ελληνικά · Учебный справочник</span>
+      <h1>Греческий язык — уроки и тренажёры</h1>
+      <p class="subtitle">Интерактивные шпаргалки, таблицы спряжения, озвучка и упражнения для изучения новогреческого языка.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h2 class="section-title">Доступные уроки</h2>
+      <div class="lessons-grid">
+        <a class="lesson-card" href="./eimai.html">
+          <div class="lesson-top">
+            <span class="lesson-num">Урок 1</span>
+            <span class="status-pill">Готов</span>
+          </div>
+          <h2>Глагол <em>είμαι</em> (быть / являться)</h2>
+          <p>Спряжение по лицам, числам и временам (настоящее, прошедшее, будущее), согласование по родам с прилагательными, озвучка и мини-тренажёр.</p>
+          <span class="lesson-cta">Открыть урок →</span>
+        </a>
+
+        <div class="lesson-card planned">
+          <div class="lesson-top">
+            <span class="lesson-num">Урок 2</span>
+            <span class="status-pill soon">В планах</span>
+          </div>
+          <h2>Глагол <em>έχω</em> (иметь)</h2>
+          <p>Спряжение, отрицание, частые устойчивые выражения и практика.</p>
+        </div>
+
+        <div class="lesson-card planned">
+          <div class="lesson-top">
+            <span class="lesson-num">Урок 3</span>
+            <span class="status-pill soon">В планах</span>
+          </div>
+          <h2>Артикли: <em>ο / η / το</em></h2>
+          <p>Определённые и неопределённые артикли, роды и падежи существительных.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Καλή επιτυχία! · Удачи в изучении греческого языка
+  </footer>
+</body>
+</html>

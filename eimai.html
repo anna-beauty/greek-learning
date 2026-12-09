@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Глагол είμαι (быть) — Греческий язык</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fc;
+      --ink: #172336;
+      --muted: #5a6a82;
+      --border: #dce5f2;
+      --aegean: #1558b0;
+      --aegean-dark: #0e3f82;
+      --aegean-light: #e6f0ff;
+      --masc: #1d4ed8;
+      --masc-bg: #eff6ff;
+      --fem: #be185d;
+      --fem-bg: #fdf2f8;
+      --neut: #0f766e;
+      --neut-bg: #f0fdfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(21, 88, 176, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--aegean-dark), var(--aegean));
+      color: #fff;
+      padding: 2.2rem 1.25rem 2rem;
+      border-bottom: 4px solid #7ab3ff;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 68ch;
+      font-size: 1.02rem;
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.28rem;
+      color: var(--aegean-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .note-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--aegean);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-size: 0.96rem;
+    }
+
+    .note-box strong {
+      color: var(--aegean-dark);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--aegean);
+      color: var(--aegean);
+    }
+
+    .tab-btn.active {
+      background: var(--aegean);
+      border-color: var(--aegean);
+      color: #fff;
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f2f6fc;
+      color: var(--aegean-dark);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .greek {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .greek .verb {
+      color: var(--aegean);
+    }
+
+    .translit {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.1rem;
+    }
+
+    .hidden-translit .translit {
+      display: none;
+    }
+
+    .speak-btn {
+      background: var(--aegean-light);
+      color: var(--aegean-dark);
+      border: 1px solid #c6dcff;
+      border-radius: 8px;
+      padding: 0.3rem 0.58rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background: #d2e4ff;
+    }
+
+    .gender-pill {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 0.3rem;
+    }
+
+    .g-m { background: var(--masc-bg); color: var(--masc); }
+    .g-f { background: var(--fem-bg); color: var(--fem); }
+    .g-n { background: var(--neut-bg); color: var(--neut); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .gender-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      background: #fcfdff;
+    }
+
+    .gender-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.04rem;
+      color: var(--aegean-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.52rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .row-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .quiz-box {
+      background: #f9fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .quiz-prompt {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--aegean);
+      background: var(--aegean-light);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .quiz-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .next-btn {
+      background: var(--aegean);
+      color: #fff;
+      border: none;
+      padding: 0.52rem 1rem;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .next-btn:hover {
+      background: var(--aegean-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Νέα Ελληνικά · Урок 1</div>
+      <h1>Глагол <em>είμαι</em> (быть / являться)</h1>
+      <p class="subtitle">
+        Полное спряжение по лицам и числам, а также согласование с местоимениями и прилагательными по трём родам (мужской, женский, средний).
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Как в греческом устроены род и число у глагола <em>είμαι</em></h2>
+      <div class="note-box">
+        <p style="margin-top: 0;">
+          <strong>Важная особенность:</strong> в греческом языке сам глагол <strong>είμαι</strong> (как и в русском настоящем времени, и в отличие от русского прошедшего <em>«был / была / было»</em>) <strong>не меняется по родам</strong> — он спрягается только по <strong>лицам</strong> (1-е, 2-е, 3-е) и <strong>числам</strong> (единственное и множественное).
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>Где же проявляется род?</strong> Род выражается через <strong>местоимения 3-го лица</strong> (<em>αυτός</em> — он, <em>αυτή</em> — она, <em>αυτό</em> — оно; мн.ч. <em>αυτοί / αυτές / αυτά</em>) и через <strong>именную часть сказуемого</strong> — прилагательные и существительные (например: <em>έτοιμος / έτοιμη / έτοιμο</em> — «готов / готова / готово»).
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Спряжение по временам, лицам и числам</h2>
+
+      <div class="controls">
+        <div class="tabs" id="tenseTabs">
+          <button class="tab-btn active" data-tense="present">Настоящее (Ενεστώτας)</button>
+          <button class="tab-btn" data-tense="past">Прошедшее (Παρατατικός)</button>
+          <button class="tab-btn" data-tense="future">Будущее (Μέλλοντας)</button>
+        </div>
+
+        <div class="toggles">
+          <label>
+            <input type="checkbox" id="negToggle" />
+            Отрицание (<strong>δεν</strong>)
+          </label>
+          <label>
+            <input type="checkbox" id="translitToggle" checked />
+            Транскрипция
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Число и лицо</th>
+              <th>Род</th>
+              <th>Греческий</th>
+              <th>Перевод</th>
+              <th>Звук</th>
+            </tr>
+          </thead>
+          <tbody id="conjBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Склонение по родам и числам в связках с прилагательными</h2>
+      <p style="margin-top: 0; color: var(--muted);">
+        Примеры с прилагательным <strong>έτοιμος, -η, -ο</strong> (готовый) и <strong>καλός, -ή, -ό</strong> (хороший). Обратите внимание, как меняются и местоимение, и окончание прилагательного.
+      </p>
+
+      <div class="controls">
+        <div class="tabs" id="adjTabs">
+          <button class="tab-btn active" data-adj="etimos">έτοιμος (готов)</button>
+          <button class="tab-btn" data-adj="kalos">καλός (хороший)</button>
+          <button class="tab-btn" data-adj="ellinas">Έλληνας / Ελληνίδα (грек / гречанка)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="genderGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Мини-тренажёр (проверь род, число и лицо)</h2>
+      <div class="quiz-box">
+        <div class="quiz-prompt" id="quizPrompt"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <span id="quizFeedback" style="color: var(--muted);">Выберите правильный вариант.</span>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <span id="quizScore">Счёт: 0 / 0</span>
+            <button class="next-btn" id="nextQuizBtn">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Шпаргалка для изучения новогреческого языка · Произношение работает через встроенный синтезатор речи браузера (голос <code>el-GR</code>).
+  </footer>
+
+  <script>
+    const CONJ_DATA = {
+      present: [
+        { person: "Ед. ч. · 1-е лицо", gender: "любой род", gClass: "", pronoun: "εγώ", pTr: "эго́", verb: "είμαι", vTr: "и́мэ", neg: "δεν είμαι", nTr: "дэн и́мэ", ru: "я есть / являюсь", ruNeg: "я не (являюсь)" },
+        { person: "Ед. ч. · 2-е лицо", gender: "любой род", gClass: "", pronoun: "εσύ", pTr: "эси́", verb: "είσαι", vTr: "и́сэ", neg: "δεν είσαι", nTr: "дэн и́сэ", ru: "ты есть", ruNeg: "ты не (являешься)" },
+        { person: "Ед. ч. · 3-е лицо", gender: "муж. род", gClass: "g-m", pronoun: "αυτός", pTr: "афто́с", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "он есть", ruNeg: "он не" },
+        { person: "Ед. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτή", pTr: "афти́", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "она есть", ruNeg: "она не" },
+        { person: "Ед. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτό", pTr: "афто́", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "оно / это есть", ruNeg: "оно / это не" },
+        { person: "Мн. ч. · 1-е лицо", gender: "любой род", gClass: "", pronoun: "εμείς", pTr: "эми́с", verb: "είμαστε", vTr: "и́мастэ", neg: "δεν είμαστε", nTr: "дэн и́мастэ", ru: "мы есть", ruNeg: "мы не" },
+        { person: "Мн. ч. · 2-е лицо", gender: "любой род", gClass: "", pronoun: "εσείς", pTr: "эси́с", verb: "είστε (είσαστε)", vTr: "и́стэ (и́састэ)", neg: "δεν είστε", nTr: "дэн и́стэ", ru: "вы есть", ruNeg: "вы не" },
+        { person: "Мн. ч. · 3-е лицо", gender: "муж. / смеш.", gClass: "g-m", pronoun: "αυτοί", pTr: "афти́", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "они (муж. / смеш.)", ruNeg: "они не (муж. / смеш.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτές", pTr: "афтэ́с", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "они (только жен.)", ruNeg: "они не (только жен.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτά", pTr: "афта́", verb: "είναι", vTr: "и́нэ", neg: "δεν είναι", nTr: "дэн и́нэ", ru: "они (ср. род)", ruNeg: "они не (ср. род)" }
+      ],
+      past: [
+        { person: "Ед. ч. · 1-е лицо", gender: "муж. / жен.", gClass: "", pronoun: "εγώ", pTr: "эго́", verb: "ήμουν (ήμουνα)", vTr: "и́мун (и́муна)", neg: "δεν ήμουν", nTr: "дэн и́мун", ru: "я был / была", ruNeg: "я не был / не была" },
+        { person: "Ед. ч. · 2-е лицо", gender: "муж. / жен.", gClass: "", pronoun: "εσύ", pTr: "эси́", verb: "ήσουν (ήσουνα)", vTr: "и́сун (и́суна)", neg: "δεν ήσουν", nTr: "дэн и́сун", ru: "ты был / была", ruNeg: "ты не был / не была" },
+        { person: "Ед. ч. · 3-е лицо", gender: "муж. род", gClass: "g-m", pronoun: "αυτός", pTr: "афто́с", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "он был", ruNeg: "он не был" },
+        { person: "Ед. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτή", pTr: "афти́", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "она была", ruNeg: "она не была" },
+        { person: "Ед. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτό", pTr: "афто́", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "оно было", ruNeg: "оно не было" },
+        { person: "Мн. ч. · 1-е лицо", gender: "любой род", gClass: "", pronoun: "εμείς", pTr: "эми́с", verb: "ήμασταν", vTr: "и́мастан", neg: "δεν ήμασταν", nTr: "дэн и́мастан", ru: "мы были", ruNeg: "мы не были" },
+        { person: "Мн. ч. · 2-е лицо", gender: "любой род", gClass: "", pronoun: "εσείς", pTr: "эси́с", verb: "ήσασταν", vTr: "и́састан", neg: "δεν ήσασταν", nTr: "дэн и́састан", ru: "вы были", ruNeg: "вы не были" },
+        { person: "Мн. ч. · 3-е лицо", gender: "муж. / смеш.", gClass: "g-m", pronoun: "αυτοί", pTr: "афти́", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "они были (муж./смеш.)", ruNeg: "они не были (муж./смеш.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτές", pTr: "афтэ́с", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "они были (жен.)", ruNeg: "они не были (жен.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτά", pTr: "афта́", verb: "ήταν (ήτανε)", vTr: "и́тан (и́танэ)", neg: "δεν ήταν", nTr: "дэн и́тан", ru: "они были (ср. род)", ruNeg: "они не были (ср. род)" }
+      ],
+      future: [
+        { person: "Ед. ч. · 1-е лицо", gender: "любой род", gClass: "", pronoun: "εγώ", pTr: "эго́", verb: "θα είμαι", vTr: "та и́мэ", neg: "δεν θα είμαι", nTr: "дэн та и́мэ", ru: "я буду", ruNeg: "я не буду" },
+        { person: "Ед. ч. · 2-е лицо", gender: "любой род", gClass: "", pronoun: "εσύ", pTr: "эси́", verb: "θα είσαι", vTr: "та и́сэ", neg: "δεν θα είσαι", nTr: "дэн та и́сэ", ru: "ты будешь", ruNeg: "ты не будешь" },
+        { person: "Ед. ч. · 3-е лицо", gender: "муж. род", gClass: "g-m", pronoun: "αυτός", pTr: "афто́с", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "он будет", ruNeg: "он не будет" },
+        { person: "Ед. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτή", pTr: "афти́", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "она будет", ruNeg: "она не будет" },
+        { person: "Ед. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτό", pTr: "афто́", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "оно будет", ruNeg: "оно не будет" },
+        { person: "Мн. ч. · 1-е лицо", gender: "любой род", gClass: "", pronoun: "εμείς", pTr: "эми́с", verb: "θα είμαστε", vTr: "та и́мастэ", neg: "δεν θα είμαστε", nTr: "дэн та и́мастэ", ru: "мы будем", ruNeg: "мы не будем" },
+        { person: "Мн. ч. · 2-е лицо", gender: "любой род", gClass: "", pronoun: "εσείς", pTr: "эси́с", verb: "θα είστε", vTr: "та и́стэ", neg: "δεν θα είστε", nTr: "дэн та и́стэ", ru: "вы будете", ruNeg: "вы не будете" },
+        { person: "Мн. ч. · 3-е лицо", gender: "муж. / смеш.", gClass: "g-m", pronoun: "αυτοί", pTr: "афти́", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "они будут (муж./смеш.)", ruNeg: "они не будут (муж./смеш.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "жен. род", gClass: "g-f", pronoun: "αυτές", pTr: "афтэ́с", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "они будут (жен.)", ruNeg: "они не будут (жен.)" },
+        { person: "Мн. ч. · 3-е лицо", gender: "ср. род", gClass: "g-n", pronoun: "αυτά", pTr: "афта́", verb: "θα είναι", vTr: "та и́нэ", neg: "δεν θα είναι", nTr: "дэн та и́нэ", ru: "они будут (ср. род)", ruNeg: "они не будут (ср. род)" }
+      ]
+    };
+
+    const ADJ_DATA = {
+      etimos: {
+        singular: [
+          { tag: "1-е л. м/ж", gClass: "", el: "εγώ είμαι έτοιμος / έτοιμη", tr: "эго́ и́мэ э́тимос / э́тими", ru: "я готов / готова" },
+          { tag: "2-е л. м/ж", gClass: "", el: "εσύ είσαι έτοιμος / έτοιμη", tr: "эси́ и́сэ э́тимос / э́тими", ru: "ты готов / готова" },
+          { tag: "муж. род", gClass: "g-m", el: "αυτός είναι έτοιμος", tr: "афто́с и́нэ э́тимос", ru: "он готов" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτή είναι έτοιμη", tr: "афти́ и́нэ э́тими", ru: "она готова" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτό είναι έτοιμο", tr: "афто́ и́нэ э́тимо", ru: "оно / это готово" }
+        ],
+        plural: [
+          { tag: "1-е л.", gClass: "", el: "εμείς είμαστε έτοιμοι / έτοιμες", tr: "эми́с и́мастэ э́тими / э́тимэс", ru: "мы готовы (муж., смеш. / жен.)" },
+          { tag: "2-е л.", gClass: "", el: "εσείς είστε έτοιμοι / έτοιμες", tr: "эси́с и́стэ э́тими / э́тимэс", ru: "вы готовы (муж., смеш. / жен.)" },
+          { tag: "муж. / смеш.", gClass: "g-m", el: "αυτοί είναι έτοιμοι", tr: "афти́ и́нэ э́тими", ru: "они готовы (муж. / смеш.)" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτές είναι έτοιμες", tr: "афтэ́с и́нэ э́тимэс", ru: "они готовы (только жен.)" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτά είναι έτοιμα", tr: "афта́ и́нэ э́тима", ru: "они готовы (ср. род)" }
+        ]
+      },
+      kalos: {
+        singular: [
+          { tag: "1-е л. м/ж", gClass: "", el: "εγώ είμαι καλός / καλή", tr: "эго́ и́мэ кало́с / кали́", ru: "я хороший / хорошая" },
+          { tag: "2-е л. м/ж", gClass: "", el: "εσύ είσαι καλός / καλή", tr: "эси́ и́сэ кало́с / кали́", ru: "ты хороший / хорошая" },
+          { tag: "муж. род", gClass: "g-m", el: "αυτός είναι καλός", tr: "афто́с и́нэ кало́с", ru: "он хороший" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτή είναι καλή", tr: "афти́ и́нэ кали́", ru: "она хорошая" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτό είναι καλό", tr: "афто́ и́нэ кало́", ru: "оно хорошее" }
+        ],
+        plural: [
+          { tag: "1-е л.", gClass: "", el: "εμείς είμαστε καλοί / καλές", tr: "эми́с и́мастэ кали́ / калэ́с", ru: "мы хорошие (муж., смеш. / жен.)" },
+          { tag: "2-е л.", gClass: "", el: "εσείς είστε καλοί / καλές", tr: "эси́с и́стэ кали́ / калэ́с", ru: "вы хорошие (муж., смеш. / жен.)" },
+          { tag: "муж. / смеш.", gClass: "g-m", el: "αυτοί είναι καλοί", tr: "афти́ и́нэ кали́", ru: "они хорошие (муж. / смеш.)" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτές είναι καλές", tr: "афтэ́с и́нэ калэ́с", ru: "они хорошие (только жен.)" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτά είναι καλά", tr: "афта́ и́нэ кала́", ru: "они хорошие (ср. род)" }
+        ]
+      },
+      ellinas: {
+        singular: [
+          { tag: "1-е л. м/ж", gClass: "", el: "εγώ είμαι Έλληνας / Ελληνίδα", tr: "эго́ и́мэ э́линас / элини́да", ru: "я грек / гречанка" },
+          { tag: "2-е л. м/ж", gClass: "", el: "εσύ είσαι Έλληνας / Ελληνίδα", tr: "эси́ и́сэ э́линас / элини́да", ru: "ты грек / гречанка" },
+          { tag: "муж. род", gClass: "g-m", el: "αυτός είναι Έλληνας", tr: "афто́с и́нэ э́линас", ru: "он грек" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτή είναι Ελληνίδα", tr: "афти́ и́нэ элини́да", ru: "она гречанка" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτό είναι ελληνικό", tr: "афто́ и́нэ элинико́", ru: "это греческое (прилаг.)" }
+        ],
+        plural: [
+          { tag: "1-е л.", gClass: "", el: "εμείς είμαστε Έλληνες / Ελληνίδες", tr: "эми́с и́мастэ э́линэс / элини́дэс", ru: "мы греки / гречанки" },
+          { tag: "2-е л.", gClass: "", el: "εσείς είστε Έλληνες / Ελληνίδες", tr: "эси́с и́стэ э́линэс / элини́дэс", ru: "вы греки / гречанки" },
+          { tag: "муж. / смеш.", gClass: "g-m", el: "αυτοί είναι Έλληνες", tr: "афти́ и́нэ э́линэс", ru: "они греки (муж. / смеш.)" },
+          { tag: "жен. род", gClass: "g-f", el: "αυτές είναι Ελληνίδες", tr: "афтэ́с и́нэ элини́дэс", ru: "они гречанки (только жен.)" },
+          { tag: "ср. род", gClass: "g-n", el: "αυτά είναι ελληνικά", tr: "афта́ и́нэ элиника́", ru: "это греческие (предметы, ср.р.)" }
+        ]
+      }
+    };
+
+    const QUIZ = [
+      {
+        prompt: "Как сказать «Она готова» (жен. род, ед. ч.)?",
+        options: ["αυτή είναι έτοιμη", "αυτή είναι έτοιμος", "αυτές είναι έτοιμες", "αυτό είναι έτοιμο"],
+        answer: 0,
+        explain: "αυτή (она) + είναι + έτοιμη (жен. род, ед. ч.)."
+      },
+      {
+        prompt: "Как сказать «Они хорошие» (о группе женщин)?",
+        options: ["αυτοί είναι καλοί", "αυτές είναι καλές", "αυτά είναι καλά", "εσείς είστε καλές"],
+        answer: 1,
+        explain: "Только женщины во мн. ч. — это «αυτές» + окончание прилагательного «-ες» (καλές)."
+      },
+      {
+        prompt: "Выберите правильный перевод: «Мы есть (мы являемся)»",
+        options: ["εσείς είστε", "εμείς είμαστε", "εμείς είναι", "αυτοί είμαστε"],
+        answer: 1,
+        explain: "1-е лицо множественного числа: εμείς είμαστε."
+      },
+      {
+        prompt: "Как сказать «Это (оно) было хорошим» (ср. род, ед. ч., прошедшее время)?",
+        options: ["αυτό ήταν καλό", "αυτός ήταν καλός", "αυτά ήταν καλά", "αυτό είναι καλό"],
+        answer: 0,
+        explain: "αυτό (ср. род, ед. ч.) + ήταν (было) + καλό (ср. род, ед. ч.)."
+      },
+      {
+        prompt: "Как сказать «Они готовы» (ср. род, мн. ч., например, про блюда или письма)?",
+        options: ["αυτοί είναι έτοιμοι", "αυτές είναι έτοιμες", "αυτά είναι έτοιμα", "αυτό είναι έτοιμο"],
+        answer: 2,
+        explain: "Средний род мн. ч.: местоимение αυτά + окончание -α (έτοιμα)."
+      },
+      {
+        prompt: "Как сказать «Вы будете»?",
+        options: ["εσείς θα είστε", "εμείς θα είμαστε", "εσύ θα είσαι", "αυτοί θα είναι"],
+        answer: 0,
+        explain: "2-е лицо мн. ч. в будущем времени: εσείς θα είστε."
+      },
+      {
+        prompt: "Как сказать «Я не был(а)»?",
+        options: ["δεν είμαι", "δεν ήμουν", "δεν θα είμαι", "δεν ήσουν"],
+        answer: 1,
+        explain: "Прошедшее время 1-го лица с отрицанием: δεν ήμουν."
+      }
+    ];
+
+    let currentTense = "present";
+    let currentAdj = "etimos";
+    let isNeg = false;
+    let quizIndex = 0;
+    let score = 0;
+    let answeredCount = 0;
+    let quizLocked = false;
+
+    function speakGreek(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Ваш браузер не поддерживает озвучку речи.");
+        return;
+      }
+      const cleanText = text.split("(")[0].split("/")[0].trim();
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "el-GR";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderConjTable() {
+      const tbody = document.getElementById("conjBody");
+      const rows = CONJ_DATA[currentTense];
+      tbody.innerHTML = rows.map(row => {
+        const verbStr = isNeg ? row.neg : row.verb;
+        const verbTr = isNeg ? row.nTr : row.vTr;
+        const ruStr = isNeg ? row.ruNeg : row.ru;
+        const fullPhrase = `${row.pronoun} ${verbStr}`;
+        const genderBadge = row.gClass
+          ? `<span class="gender-pill ${row.gClass}">${row.gender}</span>`
+          : `<span style="color:var(--muted); font-size:0.88rem;">${row.gender}</span>`;
+
+        return `
+          <tr>
+            <td>${row.person}</td>
+            <td>${genderBadge}</td>
+            <td>
+              <span class="greek">${row.pronoun} <span class="verb">${verbStr}</span></span>
+              <span class="translit">[${row.pTr} ${verbTr}]</span>
+            </td>
+            <td>${ruStr}</td>
+            <td>
+              <button class="speak-btn" onclick="speakGreek('${fullPhrase.replace(/'/g, "\\'")}')">🔊 Слушать</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderGenderGrid() {
+      const grid = document.getElementById("genderGrid");
+      const data = ADJ_DATA[currentAdj];
+
+      const makeCard = (title, badge, items) => `
+        <div class="gender-card">
+          <h3><span>${title}</span><span style="font-size:0.82rem; color:var(--muted); font-weight:500;">${badge}</span></h3>
+          ${items.map(item => `
+            <div class="row-item">
+              <div>
+                <div style="margin-bottom:0.15rem;">
+                  ${item.gClass ? `<span class="gender-pill ${item.gClass}">${item.tag}</span>` : `<span style="font-size:0.8rem; color:var(--muted); font-weight:600;">${item.tag}</span>`}
+                </div>
+                <div class="greek" style="font-size:1.03rem;">${item.el}</div>
+                <span class="translit">[${item.tr}]</span>
+                <div style="font-size:0.88rem; color:var(--muted); margin-top:0.15rem;">${item.ru}</div>
+              </div>
+              <button class="speak-btn" onclick="speakGreek('${item.el.replace(/'/g, "\\'")}')">🔊</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      grid.innerHTML =
+        makeCard("Единственное число", "Ενικός", data.singular) +
+        makeCard("Множественное число", "Πληθυντικός", data.plural);
+    }
+
+    function renderQuiz() {
+      quizLocked = false;
+      const q = QUIZ[quizIndex];
+      document.getElementById("quizPrompt").textContent = `Вопрос ${quizIndex + 1} из ${QUIZ.length}: ${q.prompt}`;
+      document.getElementById("quizFeedback").textContent = "Выберите правильный вариант.";
+      document.getElementById("quizFeedback").style.color = "var(--muted)";
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = q.options.map((opt, idx) => `
+        <button class="opt-btn" onclick="answerQuiz(${idx}, this)">${opt}</button>
+      `).join("");
+      document.getElementById("quizScore").textContent = `Счёт: ${score} / ${answeredCount}`;
+    }
+
+    window.answerQuiz = function(idx, btn) {
+      if (quizLocked) return;
+      quizLocked = true;
+      answeredCount++;
+      const q = QUIZ[quizIndex];
+      const buttons = document.querySelectorAll("#quizOptions .opt-btn");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      if (idx === q.answer) {
+        score++;
+        fb.textContent = "Верно! " + q.explain;
+        fb.style.color = "var(--ok)";
+        speakGreek(q.options[q.answer]);
+      } else {
+        btn.classList.add("wrong");
+        fb.textContent = "Не совсем. " + q.explain;
+        fb.style.color = "var(--err)";
+      }
+      document.getElementById("quizScore").textContent = `Счёт: ${score} / ${answeredCount}`;
+    };
+
+    document.getElementById("tenseTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#tenseTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTense = btn.dataset.tense;
+      renderConjTable();
+    });
+
+    document.getElementById("adjTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#adjTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentAdj = btn.dataset.adj;
+      renderGenderGrid();
+    });
+
+    document.getElementById("negToggle").addEventListener("change", (e) => {
+      isNeg = e.target.checked;
+      renderConjTable();
+    });
+
+    document.getElementById("translitToggle").addEventListener("change", (e) => {
+      document.body.classList.toggle("hidden-translit", !e.target.checked);
+    });
+
+    document.getElementById("nextQuizBtn").addEventListener("click", () => {
+      quizIndex = (quizIndex + 1) % QUIZ.length;
+      if (quizIndex === 0) {
+        score = 0;
+        answeredCount = 0;
+      }
+      renderQuiz();
+    });
+
+    renderConjTable();
+    renderGenderGrid();
+    renderQuiz();
+  </script>
+</body>
+</html>
