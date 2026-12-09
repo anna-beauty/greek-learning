@@ -459,7 +459,7 @@
   </main>
 
   <footer>
-    Шпаргалка для изучения новогреческого языка · Произношение работает через встроенный синтезатор речи браузера (голос <code>el-GR</code>).
+    Шпаргалка для изучения новогреческого языка · Произношение работает через встроенные греческие аудиозаписи (<code>el-GR</code>).
   </footer>
 
   <script>
@@ -606,17 +606,39 @@
     let answeredCount = 0;
     let quizLocked = false;
 
+    let audioManifest = {};
+    let activeAudio = null;
+
+    fetch('./audio/manifest.json')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { audioManifest = m || {}; })
+      .catch(() => {});
+
     function speakGreek(text) {
-      if (!("speechSynthesis" in window)) {
-        alert("Ваш браузер не поддерживает озвучку речи.");
+      const cleanText = text.split("(")[0].split("/")[0].trim();
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      if (audioManifest[cleanText]) {
+        activeAudio = new Audio("./" + audioManifest[cleanText]);
+        activeAudio.play().catch(() => {});
         return;
       }
-      const cleanText = text.split("(")[0].split("/")[0].trim();
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = "el-GR";
-      utter.rate = 0.88;
-      window.speechSynthesis.speak(utter);
+
+      if (!("speechSynthesis" in window)) return;
+      const elVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("el"));
+      if (elVoice) {
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.voice = elVoice;
+        utter.lang = "el-GR";
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      }
     }
 
     function renderConjTable() {

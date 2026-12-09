@@ -321,9 +321,10 @@
       background: #f8fafc;
     }
 
-    .g-slot.m.filled { background: var(--masc-bg); border-color: #bfdbfe; }
-    .g-slot.f.filled { background: var(--fem-bg); border-color: #fbcfe8; }
-    .g-slot.n.filled { background: var(--neut-bg); border-color: #99f6e4; }
+    .g-slot.m.filled { background: var(--masc-bg); border-color: #bfdbfe; cursor: pointer; }
+    .g-slot.f.filled { background: var(--fem-bg); border-color: #fbcfe8; cursor: pointer; }
+    .g-slot.n.filled { background: var(--neut-bg); border-color: #99f6e4; cursor: pointer; }
+    .g-slot.filled:hover { filter: brightness(0.97); }
     .g-slot.empty { opacity: 0.42; }
 
     .g-label {
@@ -582,24 +583,46 @@
 
     let quizScore = 0;
     let quizTotal = 0;
+    let audioManifest = {};
+    let activeAudio = null;
 
     function speakGreek(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'el-GR';
-      u.rate = 0.88;
-      window.speechSynthesis.speak(u);
+      if (!text) return;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const key = String(text).trim();
+      if (audioManifest[key]) {
+        activeAudio = new Audio('./' + audioManifest[key]);
+        activeAudio.play().catch(() => {});
+        return;
+      }
+
+      if ('speechSynthesis' in window) {
+        const elVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith('el'));
+        if (elVoice) {
+          const u = new SpeechSynthesisUtterance(key);
+          u.voice = elVoice;
+          u.lang = 'el-GR';
+          u.rate = 0.88;
+          window.speechSynthesis.speak(u);
+        }
+      }
     }
 
     function getSpeakText(item) {
       if (item.genders) {
         return ['m', 'f', 'n']
           .filter((g) => item.genders[g])
-          .map((g) => `${item.genders[g].article} ${item.genders[g].word}`)
-          .join(', ');
+          .map((g) => `${item.genders[g].article} ${item.genders[g].word}`.trim())
+          .join('. ');
       }
-      return item.greek || '';
+      return (item.greek || '').replace(/\s*\/\s*/g, ', ').trim();
     }
 
     function formatGenderSlots(item) {
@@ -609,9 +632,10 @@
           ${['m', 'f', 'n'].map((g) => {
             const entry = item.genders[g];
             if (entry) {
+              const phrase = `${entry.article} ${entry.word}`.trim();
               return `
-                <div class="g-slot ${g} filled">
-                  <div class="g-label">${labels[g]}</div>
+                <div class="g-slot ${g} filled" data-speak="${phrase.replace(/"/g, '&quot;')}" title="Нажмите, чтобы прослушать">
+                  <div class="g-label">${labels[g]} 🔊</div>
                   <div class="g-word">${entry.article} ${entry.word}</div>
                 </div>
               `;
@@ -882,6 +906,12 @@
 
     document.getElementById('flashcard').addEventListener('click', (e) => {
       if (e.target.closest('#fc-speak')) return;
+      const slot = e.target.closest('.g-slot.filled[data-speak]');
+      if (slot) {
+        e.stopPropagation();
+        speakGreek(slot.dataset.speak);
+        return;
+      }
       isFlipped = !isFlipped;
       renderCard();
     });
@@ -944,13 +974,16 @@
       }
     });
 
-    // Load JSON
-    fetch('./vocab.json')
-      .then((res) => {
+    // Load JSON & audio manifest
+    Promise.all([
+      fetch('./vocab.json').then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
-      })
-      .then((data) => {
+      }),
+      fetch('./audio/manifest.json').then((res) => (res.ok ? res.json() : {})).catch(() => ({}))
+    ])
+      .then(([data, manifest]) => {
+        audioManifest = manifest || {};
         allItems = data.items || [];
         updateCounts();
         applyFilters();
