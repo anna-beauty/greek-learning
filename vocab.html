@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карточки со словами — Греческий язык</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fc;
+      --ink: #172336;
+      --muted: #5a6a82;
+      --border: #dce5f2;
+      --aegean: #1558b0;
+      --aegean-dark: #0e3f82;
+      --aegean-light: #e6f0ff;
+      --masc: #1d4ed8;
+      --masc-bg: #eff6ff;
+      --fem: #be185d;
+      --fem-bg: #fdf2f8;
+      --neut: #0f766e;
+      --neut-bg: #f0fdfa;
+      --verb: #7c3aed;
+      --verb-bg: #f5f3ff;
+      --other: #b45309;
+      --other-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(21, 88, 176, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--aegean-dark), var(--aegean));
+      color: #fff;
+      padding: 1.8rem 1.25rem 1.8rem;
+      border-bottom: 4px solid #7ab3ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .back-link {
+      color: #e0edff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .back-link:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 70ch;
+      font-size: 0.98rem;
+    }
+
+    main {
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--aegean); background: #f4f8ff; }
+
+    .pill-btn.active {
+      background: var(--aegean);
+      color: #fff;
+      border-color: var(--aegean);
+    }
+
+    .pill-btn.m.active { background: var(--masc); border-color: var(--masc); }
+    .pill-btn.f.active { background: var(--fem); border-color: var(--fem); }
+    .pill-btn.n.active { background: var(--neut); border-color: var(--neut); }
+
+    .search-input {
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--aegean); }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--aegean-dark);
+      padding: 0.5rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--aegean);
+      color: #fff;
+      border-color: var(--aegean);
+    }
+
+    /* Flashcard */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stats-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 680px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--aegean);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .flashcard {
+      width: 100%;
+      max-width: 680px;
+      min-height: 310px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.6rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .flashcard:hover { border-color: #93c5fd; }
+    .flashcard.flipped { background: #fbfdff; border-color: var(--aegean); }
+
+    .fc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .cat-noun { background: var(--aegean-light); color: var(--aegean-dark); }
+    .cat-adjective { background: #fdf2f8; color: var(--fem); }
+    .cat-verb { background: var(--verb-bg); color: var(--verb); }
+    .cat-other { background: var(--other-bg); color: var(--other); }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--aegean-dark);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speak-btn:hover { background: var(--aegean-light); border-color: var(--aegean); }
+
+    .fc-body {
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+
+    .gender-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 580px) {
+      .gender-grid { grid-template-columns: 1fr; }
+    }
+
+    .g-slot {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.6rem;
+      background: #f8fafc;
+    }
+
+    .g-slot.m.filled { background: var(--masc-bg); border-color: #bfdbfe; }
+    .g-slot.f.filled { background: var(--fem-bg); border-color: #fbcfe8; }
+    .g-slot.n.filled { background: var(--neut-bg); border-color: #99f6e4; }
+    .g-slot.empty { opacity: 0.42; }
+
+    .g-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .g-slot.m .g-label { color: var(--masc); }
+    .g-slot.f .g-label { color: var(--fem); }
+    .g-slot.n .g-label { color: var(--neut); }
+
+    .g-word {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .single-gr {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--aegean-dark);
+    }
+
+    .tr-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.55rem;
+    }
+
+    .ru-main {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note-line {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .fc-foot {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .fc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--aegean); background: #f4f8ff; }
+    .btn.primary { background: var(--aegean); color: #fff; border-color: var(--aegean); }
+    .btn.primary:hover { background: var(--aegean-dark); }
+    .btn.ok { background: var(--ok-bg); color: var(--ok); border-color: #86efac; }
+    .btn.repeat { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+
+    /* Table mode */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--aegean-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .art-m { color: var(--masc); font-weight: 700; }
+    .art-f { color: var(--fem); font-weight: 700; }
+    .art-n { color: var(--neut); font-weight: 700; }
+
+    /* Quiz mode */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-opt {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.97rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--aegean); background: #f4f8ff; }
+    .quiz-opt.correct { background: var(--ok-bg); border-color: #16a34a; color: var(--ok); }
+    .quiz-opt.wrong { background: var(--err-bg); border-color: #dc2626; color: var(--err); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-nav">
+        <a class="back-link" href="./index.html">← Ко всем урокам</a>
+        <span class="badge">Νέα Ελληνικά · Урок 2 · JSON-словарь</span>
+      </div>
+      <h1>Карточки со словами из тетради</h1>
+      <p class="subtitle">Существительные с артиклями по трём родам (<strong>ο</strong> / <strong>η</strong> / <strong>το</strong>), прилагательные в трёх родах, глаголы в единственном числе и полезные выражения.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card toolbar">
+      <div class="row">
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="cards">Карточки</button>
+          <button class="mode-btn" data-mode="list">Таблица всех слов</button>
+          <button class="mode-btn" data-mode="quiz">Мини-тест</button>
+        </div>
+        <input class="search-input" id="search-input" type="search" placeholder="Поиск (греч. или рус.)..." />
+      </div>
+
+      <div class="row">
+        <div class="pill-group" id="cat-filters">
+          <button class="pill-btn active" data-cat="all">Все (<span id="cnt-all">0</span>)</button>
+          <button class="pill-btn" data-cat="noun">Существительные (<span id="cnt-noun">0</span>)</button>
+          <button class="pill-btn" data-cat="adjective">Прилагательные (<span id="cnt-adj">0</span>)</button>
+          <button class="pill-btn" data-cat="verb">Глаголы (<span id="cnt-verb">0</span>)</button>
+          <button class="pill-btn" data-cat="other">Предлоги и др. (<span id="cnt-other">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="pill-group" id="gender-filters">
+          <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Род:</span>
+          <button class="pill-btn active" data-gender="all">Все</button>
+          <button class="pill-btn m" data-gender="m">Мужской (ο)</button>
+          <button class="pill-btn f" data-gender="f">Женский (η)</button>
+          <button class="pill-btn n" data-gender="n">Средний (το/τα)</button>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="toggle-tr" checked /> Транскрипция</label>
+          <label><input type="checkbox" id="toggle-ru-first" /> Сначала русский</label>
+        </div>
+      </div>
+    </section>
+
+    <div id="load-error" class="card hidden" style="border-color:#fca5a5; background:#fef2f2; color:#991b1b;"></div>
+
+    <!-- Режим карточек -->
+    <section id="view-cards" class="flashcard-area">
+      <div class="stats-bar">
+        <span id="card-counter">Карточка 0 из 0</span>
+        <span id="known-counter">Выучено: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" title="Нажмите или нажмите Пробел, чтобы перевернуть">
+        <div class="fc-head">
+          <span class="cat-tag" id="fc-cat"></span>
+          <button class="speak-btn" id="fc-speak" type="button">🔊 Произнести</button>
+        </div>
+        <div class="fc-body" id="fc-body"></div>
+        <div class="fc-foot" id="fc-foot">Нажмите на карточку (или Пробел), чтобы увидеть перевод</div>
+      </div>
+
+      <div class="fc-actions">
+        <button class="btn" id="btn-prev" type="button">← Назад</button>
+        <button class="btn repeat" id="btn-repeat" type="button">Повторить ↻</button>
+        <button class="btn ok" id="btn-known" type="button">Знаю ✓</button>
+        <button class="btn" id="btn-shuffle" type="button">Перемешать</button>
+        <button class="btn primary" id="btn-next" type="button">Дальше →</button>
+      </div>
+    </section>
+
+    <!-- Режим таблицы -->
+    <section id="view-list" class="card hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Категория</th>
+              <th>Мужской (ο)</th>
+              <th>Женский (η)</th>
+              <th>Средний (το / τα)</th>
+              <th>Перевод (RU)</th>
+              <th>Звук</th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Режим теста -->
+    <section id="view-quiz" class="card hidden">
+      <div class="quiz-box">
+        <div class="row" style="margin-bottom:0.8rem;">
+          <strong id="quiz-score">Счёт: 0 / 0</strong>
+          <button class="btn primary" id="quiz-next" type="button">Следующий вопрос →</button>
+        </div>
+        <div id="quiz-question" style="font-size:1.35rem; font-weight:700; color:var(--aegean-dark);"></div>
+        <div id="quiz-sub" class="tr-text"></div>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <div id="quiz-feedback" style="margin-top:0.85rem; font-weight:700;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allItems = [];
+    let filteredItems = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let activeMode = 'cards';
+    let activeCat = 'all';
+    let activeGender = 'all';
+    let searchQuery = '';
+    const knownIds = new Set();
+
+    let quizScore = 0;
+    let quizTotal = 0;
+
+    function speakGreek(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'el-GR';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+
+    function getSpeakText(item) {
+      if (item.genders) {
+        return ['m', 'f', 'n']
+          .filter((g) => item.genders[g])
+          .map((g) => `${item.genders[g].article} ${item.genders[g].word}`)
+          .join(', ');
+      }
+      return item.greek || '';
+    }
+
+    function formatGenderSlots(item) {
+      const labels = { m: 'Мужской (ο)', f: 'Женский (η)', n: 'Средний (το)' };
+      return `
+        <div class="gender-grid">
+          ${['m', 'f', 'n'].map((g) => {
+            const entry = item.genders[g];
+            if (entry) {
+              return `
+                <div class="g-slot ${g} filled">
+                  <div class="g-label">${labels[g]}</div>
+                  <div class="g-word">${entry.article} ${entry.word}</div>
+                </div>
+              `;
+            }
+            return `
+              <div class="g-slot ${g} empty">
+                <div class="g-label">${labels[g]}</div>
+                <div class="g-word">—</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function updateCounts() {
+      document.getElementById('cnt-all').textContent = allItems.length;
+      document.getElementById('cnt-noun').textContent = allItems.filter((i) => i.category === 'noun').length;
+      document.getElementById('cnt-adj').textContent = allItems.filter((i) => i.category === 'adjective').length;
+      document.getElementById('cnt-verb').textContent = allItems.filter((i) => i.category === 'verb').length;
+      document.getElementById('cnt-other').textContent = allItems.filter((i) => i.category === 'other').length;
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredItems = allItems.filter((item) => {
+        if (activeCat !== 'all' && item.category !== activeCat) return false;
+
+        if (activeGender !== 'all') {
+          if (!item.genders || !item.genders[activeGender]) return false;
+        }
+
+        if (q) {
+          const haystack = [
+            item.ru,
+            item.greek || '',
+            item.transcription || '',
+            item.genders ? ['m', 'f', 'n'].map((g) => item.genders[g] ? `${item.genders[g].article} ${item.genders[g].word}` : '').join(' ') : ''
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      currentIndex = 0;
+      isFlipped = false;
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      if (activeMode === 'cards') renderCard();
+      else if (activeMode === 'list') renderTable();
+      else if (activeMode === 'quiz') renderQuiz();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('flashcard');
+      const bodyEl = document.getElementById('fc-body');
+      const catEl = document.getElementById('fc-cat');
+      const footEl = document.getElementById('fc-foot');
+      const counterEl = document.getElementById('card-counter');
+      const knownEl = document.getElementById('known-counter');
+      const fillEl = document.getElementById('progress-fill');
+      const showTr = document.getElementById('toggle-tr').checked;
+      const ruFirst = document.getElementById('toggle-ru-first').checked;
+
+      knownEl.textContent = `Выучено: ${knownIds.size} из ${allItems.length}`;
+
+      if (!filteredItems.length) {
+        counterEl.textContent = 'Карточек не найдено';
+        fillEl.style.width = '0%';
+        catEl.textContent = '';
+        bodyEl.innerHTML = '<p style="color:var(--muted);">По выбранным фильтрам слов нет. Попробуйте сбросить фильтр.</p>';
+        footEl.textContent = '';
+        return;
+      }
+
+      if (currentIndex >= filteredItems.length) currentIndex = 0;
+      const item = filteredItems[currentIndex];
+      counterEl.textContent = `Карточка ${currentIndex + 1} из ${filteredItems.length}`;
+      fillEl.style.width = `${Math.round(((currentIndex + 1) / filteredItems.length) * 100)}%`;
+
+      catEl.className = `cat-tag cat-${item.category}`;
+      catEl.textContent = item.categoryLabel + (knownIds.has(item.id) ? ' · ✓ Выучено' : '');
+
+      cardEl.classList.toggle('flipped', isFlipped);
+
+      const showGreekSide = (!ruFirst && !isFlipped) || (ruFirst && isFlipped);
+
+      if (showGreekSide) {
+        let html = '';
+        if (item.genders) {
+          html += formatGenderSlots(item);
+        } else {
+          html += `<div class="single-gr">${item.greek}</div>`;
+          if (item.form) html += `<div class="note-line">${item.form}</div>`;
+        }
+        if (showTr && item.transcription) {
+          html += `<div class="tr-text">${item.transcription}</div>`;
+        }
+        if (isFlipped && ruFirst) {
+          html += `<div class="note-line" style="color:var(--aegean-dark); font-weight:600;">${item.ru}</div>`;
+        }
+        bodyEl.innerHTML = html;
+      } else {
+        let html = `<div class="ru-main">${item.ru}</div>`;
+        if (item.note) html += `<div class="note-line">${item.note}</div>`;
+        if (isFlipped && !ruFirst) {
+          if (item.genders) {
+            html += `<div style="margin-top:0.9rem;">${formatGenderSlots(item)}</div>`;
+          } else {
+            html += `<div class="single-gr" style="font-size:1.35rem; margin-top:0.65rem;">${item.greek}</div>`;
+          }
+          if (showTr && item.transcription) {
+            html += `<div class="tr-text">${item.transcription}</div>`;
+          }
+        }
+        bodyEl.innerHTML = html;
+      }
+
+      footEl.textContent = isFlipped
+        ? 'Нажмите ещё раз, чтобы вернуть исходную сторону'
+        : 'Нажмите на карточку (или Пробел), чтобы перевернуть';
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('list-tbody');
+      const showTr = document.getElementById('toggle-tr').checked;
+      if (!filteredItems.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Ничего не найдено</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filteredItems.map((item) => {
+        const m = item.genders && item.genders.m ? `<span class="art-m">${item.genders.m.article}</span> <strong>${item.genders.m.word}</strong>` : (item.genders ? '—' : `<strong>${item.greek}</strong>`);
+        const f = item.genders && item.genders.f ? `<span class="art-f">${item.genders.f.article}</span> <strong>${item.genders.f.word}</strong>` : '—';
+        const n = item.genders && item.genders.n ? `<span class="art-n">${item.genders.n.article}</span> <strong>${item.genders.n.word}</strong>` : '—';
+        const tr = showTr && item.transcription ? `<div style="font-size:0.83rem; color:var(--muted);">${item.transcription}</div>` : '';
+        const note = item.note ? `<div style="font-size:0.82rem; color:var(--muted);">${item.note}</div>` : '';
+
+        return `
+          <tr>
+            <td><span class="cat-tag cat-${item.category}">${item.categoryLabel}</span></td>
+            <td>${m}</td>
+            <td>${f}</td>
+            <td>${n}</td>
+            <td><strong>${item.ru}</strong>${tr}${note}</td>
+            <td><button class="speak-btn table-speak" data-id="${item.id}" type="button">🔊</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.table-speak').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = allItems.find((x) => x.id === btn.dataset.id);
+          if (item) speakGreek(getSpeakText(item));
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const qEl = document.getElementById('quiz-question');
+      const subEl = document.getElementById('quiz-sub');
+      const optsEl = document.getElementById('quiz-opts');
+      const fbEl = document.getElementById('quiz-feedback');
+      const scoreEl = document.getElementById('quiz-score');
+
+      scoreEl.textContent = `Счёт: ${quizScore} / ${quizTotal}`;
+      fbEl.textContent = '';
+
+      const pool = filteredItems.length >= 4 ? filteredItems : allItems;
+      if (pool.length < 4) {
+        qEl.textContent = 'Недостаточно слов для теста.';
+        optsEl.innerHTML = '';
+        return;
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = [];
+      while (distractors.length < 3) {
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if (cand.id !== target.id && !distractors.some((d) => d.id === cand.id)) {
+          distractors.push(cand);
+        }
+      }
+
+      const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      if (target.genders) {
+        const forms = ['m', 'f', 'n']
+          .filter((g) => target.genders[g])
+          .map((g) => `${target.genders[g].article} ${target.genders[g].word}`)
+          .join(' / ');
+        qEl.textContent = forms;
+      } else {
+        qEl.textContent = target.greek;
+      }
+      subEl.textContent = document.getElementById('toggle-tr').checked ? (target.transcription || '') : '';
+
+      optsEl.innerHTML = '';
+      choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = choice.ru;
+        btn.addEventListener('click', () => {
+          optsEl.querySelectorAll('.quiz-opt').forEach((b) => (b.disabled = true));
+          quizTotal += 1;
+          if (choice.id === target.id) {
+            quizScore += 1;
+            btn.classList.add('correct');
+            fbEl.textContent = 'Верно! Μπράβο!';
+            fbEl.style.color = 'var(--ok)';
+          } else {
+            btn.classList.add('wrong');
+            fbEl.textContent = `Правильный ответ: ${target.ru}`;
+            fbEl.style.color = 'var(--err)';
+            optsEl.querySelectorAll('.quiz-opt').forEach((b) => {
+              if (b.textContent === target.ru) b.classList.add('correct');
+            });
+          }
+          scoreEl.textContent = `Счёт: ${quizScore} / ${quizTotal}`;
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+
+    // Events
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeMode = btn.dataset.mode;
+        document.getElementById('view-cards').classList.toggle('hidden', activeMode !== 'cards');
+        document.getElementById('view-list').classList.toggle('hidden', activeMode !== 'list');
+        document.getElementById('view-quiz').classList.toggle('hidden', activeMode !== 'quiz');
+        renderCurrentView();
+      });
+    });
+
+    document.querySelectorAll('#cat-filters .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cat-filters .pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('#gender-filters .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gender-filters .pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeGender = btn.dataset.gender;
+        applyFilters();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      applyFilters();
+    });
+
+    document.getElementById('toggle-tr').addEventListener('change', renderCurrentView);
+    document.getElementById('toggle-ru-first').addEventListener('change', () => {
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('flashcard').addEventListener('click', (e) => {
+      if (e.target.closest('#fc-speak')) return;
+      isFlipped = !isFlipped;
+      renderCard();
+    });
+
+    document.getElementById('fc-speak').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = filteredItems[currentIndex];
+      if (item) speakGreek(getSpeakText(item));
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (!filteredItems.length) return;
+      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (!filteredItems.length) return;
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('btn-known').addEventListener('click', () => {
+      if (!filteredItems.length) return;
+      knownIds.add(filteredItems[currentIndex].id);
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('btn-repeat').addEventListener('click', () => {
+      if (!filteredItems.length) return;
+      knownIds.delete(filteredItems[currentIndex].id);
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      filteredItems.sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+    });
+
+    document.getElementById('quiz-next').addEventListener('click', renderQuiz);
+
+    document.addEventListener('keydown', (e) => {
+      if (activeMode !== 'cards' || document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        isFlipped = !isFlipped;
+        renderCard();
+      } else if (e.code === 'ArrowRight') {
+        document.getElementById('btn-next').click();
+      } else if (e.code === 'ArrowLeft') {
+        document.getElementById('btn-prev').click();
+      }
+    });
+
+    // Load JSON
+    fetch('./vocab.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        allItems = data.items || [];
+        updateCounts();
+        applyFilters();
+      })
+      .catch((err) => {
+        const errBox = document.getElementById('load-error');
+        errBox.classList.remove('hidden');
+        errBox.innerHTML = `Не удалось загрузить <code>vocab.json</code> (${err.message}). Откройте страницу через локальный сервер или GitHub Pages.`;
+      });
+  </script>
+</body>
+</html>

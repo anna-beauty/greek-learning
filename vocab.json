@@ -1,0 +1,1139 @@
+{
+  "meta": {
+    "title": "Лексика из тетради — Греческий язык",
+    "description": "Словарь для карточек: существительные с артиклями по родам (ο, η, το), прилагательные в трёх родах, глаголы в единственном числе и полезные выражения.",
+    "language": "el",
+    "translationLanguage": "ru",
+    "updated": "2026-12-09"
+  },
+  "items": [
+    {
+      "id": "kairos",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "время, погода",
+      "transcription": "[о кэрос]",
+      "genders": {
+        "m": { "article": "ο", "word": "καιρός" },
+        "f": null,
+        "n": null
+      },
+      "note": "Устойчивые фразы: Τι καιρό; (Какая погода?), Πόσο καιρό; (Сколько времени?)"
+    },
+    {
+      "id": "gamos",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "свадьба",
+      "transcription": "[о га́мос]",
+      "genders": {
+        "m": { "article": "ο", "word": "γάμος" },
+        "f": null,
+        "n": null
+      }
+    },
+    {
+      "id": "eggonos",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "внук / внучка",
+      "transcription": "[о энгoно́с / и энгoни́]",
+      "genders": {
+        "m": { "article": "ο", "word": "εγγονός" },
+        "f": { "article": "η", "word": "εγγονή" },
+        "n": null
+      }
+    },
+    {
+      "id": "tonos",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "ударение",
+      "transcription": "[о то́нос]",
+      "genders": {
+        "m": { "article": "ο", "word": "τόνος" },
+        "f": null,
+        "n": null
+      }
+    },
+    {
+      "id": "xoros",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "место, помещение, пространство",
+      "transcription": "[о хо́рос]",
+      "genders": {
+        "m": { "article": "ο", "word": "χώρος" },
+        "f": null,
+        "n": null
+      }
+    },
+    {
+      "id": "symmathitis",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "одноклассник / одноклассница",
+      "transcription": "[о симаθити́с / и симаθи́триа]",
+      "genders": {
+        "m": { "article": "ο", "word": "συμμαθητής" },
+        "f": { "article": "η", "word": "συμμαθήτρια" },
+        "n": null
+      }
+    },
+    {
+      "id": "antras",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "мужчина, муж",
+      "transcription": "[о а́ндрас]",
+      "genders": {
+        "m": { "article": "ο", "word": "άντρας" },
+        "f": null,
+        "n": null
+      }
+    },
+    {
+      "id": "mpampas",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "папа",
+      "transcription": "[о баба́с]",
+      "genders": {
+        "m": { "article": "ο", "word": "μπαμπάς" },
+        "f": null,
+        "n": null
+      }
+    },
+    {
+      "id": "foititis",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "студент / студентка",
+      "transcription": "[о фитити́с / и фити́триа]",
+      "genders": {
+        "m": { "article": "ο", "word": "φοιτητής" },
+        "f": { "article": "η", "word": "φοιτήτρια" },
+        "n": null
+      }
+    },
+    {
+      "id": "daskalos",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "учитель / учительница",
+      "transcription": "[о δа́скалос / и δаска́ла]",
+      "genders": {
+        "m": { "article": "ο", "word": "δάσκαλος" },
+        "f": { "article": "η", "word": "δασκάλα" },
+        "n": null
+      }
+    },
+    {
+      "id": "ilikia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "возраст",
+      "transcription": "[и илики́а]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "ηλικία" },
+        "n": null
+      }
+    },
+    {
+      "id": "teleia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "точка (мн. ч. οι τελείες — точки)",
+      "transcription": "[и тэли́а]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "τελεία" },
+        "n": null
+      }
+    },
+    {
+      "id": "xora",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "страна",
+      "transcription": "[и хо́ра]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "χώρα" },
+        "n": null
+      }
+    },
+    {
+      "id": "stasi",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "остановка",
+      "transcription": "[и ста́си]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "στάση" },
+        "n": null
+      }
+    },
+    {
+      "id": "nomiki",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "юридический факультет, право",
+      "transcription": "[и номики́]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "νομική" },
+        "n": null
+      }
+    },
+    {
+      "id": "alitheia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "правда",
+      "transcription": "[и али́θя]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "αλήθεια" },
+        "n": null
+      }
+    },
+    {
+      "id": "trapeza",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "банк",
+      "transcription": "[и тра́пэза]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "τράπεζα" },
+        "n": null
+      }
+    },
+    {
+      "id": "plateia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "площадь",
+      "transcription": "[и плати́а]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "πλατεία" },
+        "n": null
+      }
+    },
+    {
+      "id": "sxoli",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "факультет, школа",
+      "transcription": "[и схоли́]",
+      "genders": {
+        "m": null,
+        "f": { "article": "η", "word": "σχολή" },
+        "n": null
+      }
+    },
+    {
+      "id": "moro",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "малыш, ребёнок",
+      "transcription": "[то моро́]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "μωρό" }
+      }
+    },
+    {
+      "id": "forema",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "платье",
+      "transcription": "[то фо́рэма]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "φόρεμα" }
+      }
+    },
+    {
+      "id": "nyfiko",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "свадебное платье",
+      "transcription": "[то нифико́]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "νυφικό" }
+      }
+    },
+    {
+      "id": "mallia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "волосы (мн. ч.)",
+      "transcription": "[та малья́]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "τα", "word": "μαλλιά" }
+      }
+    },
+    {
+      "id": "keimeno",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "текст",
+      "transcription": "[то ки́мэно]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "κείμενο" }
+      }
+    },
+    {
+      "id": "gramma",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "письмо, буква",
+      "transcription": "[то гра́ма]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "γράμμα" }
+      }
+    },
+    {
+      "id": "arthro",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "статья; артикль",
+      "transcription": "[то а́рθро]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "άρθρο" }
+      }
+    },
+    {
+      "id": "diadiktyo",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "интернет",
+      "transcription": "[то δиаδи́ктио]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "διαδίκτυο" }
+      }
+    },
+    {
+      "id": "xronia",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "годы / лет (в возрасте: χρονών)",
+      "transcription": "[та хро́ня]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "τα", "word": "χρόνια" }
+      }
+    },
+    {
+      "id": "xorio",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "деревня",
+      "transcription": "[то хорьо́]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "χωριό" }
+      }
+    },
+    {
+      "id": "soupermarket",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "супермаркет",
+      "transcription": "[то супэрма́ркэт]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "σουπερμάρκετ" }
+      }
+    },
+    {
+      "id": "ksenodoxeio",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "отель",
+      "transcription": "[то ксэноδохи́о]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "ξενοδοχείο" }
+      }
+    },
+    {
+      "id": "diavasma",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "чтение, учёба",
+      "transcription": "[то δя́вазма]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "διάβασμα" }
+      }
+    },
+    {
+      "id": "savvatokyriako",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "выходные (суббота и воскресенье)",
+      "transcription": "[то саватоки́ряко]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "Σαββατοκύριακο" }
+      }
+    },
+    {
+      "id": "limani",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "порт",
+      "transcription": "[то лима́ни]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "λιμάνι" }
+      }
+    },
+    {
+      "id": "spiti",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "дом",
+      "transcription": "[то спи́ти]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "σπίτι" }
+      }
+    },
+    {
+      "id": "nosokomeio",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "больница, госпиталь",
+      "transcription": "[то носокоми́о]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "νοσοκομείο" }
+      }
+    },
+    {
+      "id": "aerodromio",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "аэропорт",
+      "transcription": "[то аэродро́мио]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "αεροδρόμιο" }
+      }
+    },
+    {
+      "id": "theatro",
+      "category": "noun",
+      "categoryLabel": "Существительное",
+      "ru": "театр",
+      "transcription": "[то θэ́атро]",
+      "genders": {
+        "m": null,
+        "f": null,
+        "n": { "article": "το", "word": "θέατρο" }
+      }
+    },
+
+    {
+      "id": "kainourgios",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "новый",
+      "transcription": "[кэну́ргьос / кэну́ргья / кэну́ргьо]",
+      "genders": {
+        "m": { "article": "ο", "word": "καινούργιος" },
+        "f": { "article": "η", "word": "καινούργια" },
+        "n": { "article": "το", "word": "καινούργιο" }
+      }
+    },
+    {
+      "id": "neos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "молодой, новый",
+      "transcription": "[нэ́ос / нэ́а / нэ́о]",
+      "genders": {
+        "m": { "article": "ο", "word": "νέος" },
+        "f": { "article": "η", "word": "νέα" },
+        "n": { "article": "το", "word": "νέο" }
+      }
+    },
+    {
+      "id": "palios",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "старый",
+      "transcription": "[пальо́с / палья́ / пальо́]",
+      "genders": {
+        "m": { "article": "ο", "word": "παλιός" },
+        "f": { "article": "η", "word": "παλιά" },
+        "n": { "article": "το", "word": "παλιό" }
+      }
+    },
+    {
+      "id": "plousios",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "богатый",
+      "transcription": "[плу́сиос / плу́сиа / плу́сио]",
+      "genders": {
+        "m": { "article": "ο", "word": "πλούσιος" },
+        "f": { "article": "η", "word": "πλούσια" },
+        "n": { "article": "το", "word": "πλούσιο" }
+      }
+    },
+    {
+      "id": "oraios",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "красивый, прекрасный",
+      "transcription": "[орэ́ос / орэ́а / орэ́о]",
+      "genders": {
+        "m": { "article": "ο", "word": "ωραίος" },
+        "f": { "article": "η", "word": "ωραία" },
+        "n": { "article": "το", "word": "ωραίο" }
+      }
+    },
+    {
+      "id": "kryos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "холодный",
+      "transcription": "[кри́ос / кри́а / кри́о]",
+      "genders": {
+        "m": { "article": "ο", "word": "κρύος" },
+        "f": { "article": "η", "word": "κρύα" },
+        "n": { "article": "το", "word": "κρύο" }
+      }
+    },
+    {
+      "id": "xaroumenos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "радостный",
+      "transcription": "[хару́мэнос / хару́мэни / хару́мэно]",
+      "genders": {
+        "m": { "article": "ο", "word": "χαρούμενος" },
+        "f": { "article": "η", "word": "χαρούμενη" },
+        "n": { "article": "το", "word": "χαρούμενο" }
+      }
+    },
+    {
+      "id": "eftixismenos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "счастливый",
+      "transcription": "[эфтихизмэ́нос / эфтихизмэ́ни / эфтихизмэ́но]",
+      "genders": {
+        "m": { "article": "ο", "word": "ευτυχισμένος" },
+        "f": { "article": "η", "word": "ευτυχισμένη" },
+        "n": { "article": "το", "word": "ευτυχισμένο" }
+      }
+    },
+    {
+      "id": "mavros",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "чёрный",
+      "transcription": "[ма́врос / ма́ври / ма́вро]",
+      "genders": {
+        "m": { "article": "ο", "word": "μαύρος" },
+        "f": { "article": "η", "word": "μαύρη" },
+        "n": { "article": "το", "word": "μαύρο" }
+      }
+    },
+    {
+      "id": "kalos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "хороший",
+      "transcription": "[кало́с / кали́ / кало́]",
+      "genders": {
+        "m": { "article": "ο", "word": "καλός" },
+        "f": { "article": "η", "word": "καλή" },
+        "n": { "article": "το", "word": "καλό" }
+      }
+    },
+    {
+      "id": "kakos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "плохой",
+      "transcription": "[како́с / каки́ / како́]",
+      "genders": {
+        "m": { "article": "ο", "word": "κακός" },
+        "f": { "article": "η", "word": "κακή" },
+        "n": { "article": "το", "word": "κακό" }
+      }
+    },
+    {
+      "id": "megalos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "большой",
+      "transcription": "[мэга́лос / мэга́ли / мэга́ло]",
+      "genders": {
+        "m": { "article": "ο", "word": "μεγάλος" },
+        "f": { "article": "η", "word": "μεγάλη" },
+        "n": { "article": "το", "word": "μεγάλο" }
+      }
+    },
+    {
+      "id": "mikros",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "маленький",
+      "transcription": "[микро́с / микри́ / микро́]",
+      "genders": {
+        "m": { "article": "ο", "word": "μικρός" },
+        "f": { "article": "η", "word": "μικρή" },
+        "n": { "article": "το", "word": "μικρό" }
+      }
+    },
+    {
+      "id": "omorfos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "красивый",
+      "transcription": "[о́морфос / о́морфи / о́морфо]",
+      "genders": {
+        "m": { "article": "ο", "word": "όμορφος" },
+        "f": { "article": "η", "word": "όμορφη" },
+        "n": { "article": "το", "word": "όμορφο" }
+      }
+    },
+    {
+      "id": "asximos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "некрасивый, уродливый",
+      "transcription": "[а́схимос / а́схими / а́схимо]",
+      "genders": {
+        "m": { "article": "ο", "word": "άσχημος" },
+        "f": { "article": "η", "word": "άσχημη" },
+        "n": { "article": "το", "word": "άσχημο" }
+      }
+    },
+    {
+      "id": "ftinos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "дешёвый",
+      "transcription": "[фтино́с / фтини́ / фтино́]",
+      "genders": {
+        "m": { "article": "ο", "word": "φτηνός" },
+        "f": { "article": "η", "word": "φτηνή" },
+        "n": { "article": "το", "word": "φτηνό" }
+      }
+    },
+    {
+      "id": "akrivos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "дорогой (ακριβώς — точно)",
+      "transcription": "[акриво́с / акриви́ / акриво́]",
+      "genders": {
+        "m": { "article": "ο", "word": "ακριβός" },
+        "f": { "article": "η", "word": "ακριβή" },
+        "n": { "article": "το", "word": "ακριβό" }
+      }
+    },
+    {
+      "id": "psilos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "высокий",
+      "transcription": "[псило́с / псили́ / псило́]",
+      "genders": {
+        "m": { "article": "ο", "word": "ψηλός" },
+        "f": { "article": "η", "word": "ψηλή" },
+        "n": { "article": "το", "word": "ψηλό" }
+      }
+    },
+    {
+      "id": "kontos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "низкий, короткий",
+      "transcription": "[кондо́с / конди́ / кондо́]",
+      "genders": {
+        "m": { "article": "ο", "word": "κοντός" },
+        "f": { "article": "η", "word": "κοντή" },
+        "n": { "article": "το", "word": "κοντό" }
+      }
+    },
+    {
+      "id": "xontros",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "толстый",
+      "transcription": "[хондро́с / хондри́ / хондро́]",
+      "genders": {
+        "m": { "article": "ο", "word": "χοντρός" },
+        "f": { "article": "η", "word": "χοντρή" },
+        "n": { "article": "το", "word": "χοντρό" }
+      }
+    },
+    {
+      "id": "leptos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "тонкий, худой",
+      "transcription": "[лепто́с / лепти́ / лепто́]",
+      "genders": {
+        "m": { "article": "ο", "word": "λεπτός" },
+        "f": { "article": "η", "word": "λεπτή" },
+        "n": { "article": "το", "word": "λεπτό" }
+      }
+    },
+    {
+      "id": "zestos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "тёплый, горячий",
+      "transcription": "[зэсто́с / зэсти́ / зэсто́]",
+      "genders": {
+        "m": { "article": "ο", "word": "ζεστός" },
+        "f": { "article": "η", "word": "ζεστή" },
+        "n": { "article": "το", "word": "ζεστό" }
+      }
+    },
+    {
+      "id": "katharos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "чистый",
+      "transcription": "[каθаро́с / каθари́ / каθаро́]",
+      "genders": {
+        "m": { "article": "ο", "word": "καθαρός" },
+        "f": { "article": "η", "word": "καθαρή" },
+        "n": { "article": "το", "word": "καθαρό" }
+      }
+    },
+    {
+      "id": "vromikos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "грязный",
+      "transcription": "[вро́микос / вро́мики / вро́мико]",
+      "genders": {
+        "m": { "article": "ο", "word": "βρόμικος" },
+        "f": { "article": "η", "word": "βρόμικη" },
+        "n": { "article": "το", "word": "βρόμικο" }
+      }
+    },
+    {
+      "id": "efkolos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "лёгкий (простой)",
+      "transcription": "[э́фколос / э́фколи / э́фколо]",
+      "genders": {
+        "m": { "article": "ο", "word": "εύκολος" },
+        "f": { "article": "η", "word": "εύκολη" },
+        "n": { "article": "το", "word": "εύκολο" }
+      }
+    },
+    {
+      "id": "dyskolos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "трудный",
+      "transcription": "[δи́сколос / δи́сколи / δи́сколо]",
+      "genders": {
+        "m": { "article": "ο", "word": "δύσκολος" },
+        "f": { "article": "η", "word": "δύσκολη" },
+        "n": { "article": "το", "word": "δύσκολο" }
+      }
+    },
+    {
+      "id": "ftoxos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "бедный",
+      "transcription": "[фтохо́с / фтохи́ / фтохо́]",
+      "genders": {
+        "m": { "article": "ο", "word": "φτωχός" },
+        "f": { "article": "η", "word": "φτωχή" },
+        "n": { "article": "το", "word": "φτωχό" }
+      }
+    },
+    {
+      "id": "ksanthos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "светловолосый / блондин, блондинка",
+      "transcription": "[ксанθо́с / ксанθя́ / ксанθо́]",
+      "genders": {
+        "m": { "article": "ο", "word": "ξανθός" },
+        "f": { "article": "η", "word": "ξανθιά" },
+        "n": { "article": "το", "word": "ξανθό" }
+      }
+    },
+    {
+      "id": "adynatos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "худой, слабый",
+      "transcription": "[аδи́натос / аδи́нати / аδи́нато]",
+      "genders": {
+        "m": { "article": "ο", "word": "αδύνατος" },
+        "f": { "article": "η", "word": "αδύνατη" },
+        "n": { "article": "το", "word": "αδύνατο" }
+      }
+    },
+    {
+      "id": "melaxrinos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "темноволосый / брюнет, брюнетка",
+      "transcription": "[мэлахрино́с / мэлахрини́ / мэлахрино́]",
+      "genders": {
+        "m": { "article": "ο", "word": "μελαχρινός" },
+        "f": { "article": "η", "word": "μελαχρινή" },
+        "n": { "article": "το", "word": "μελαχρινό" }
+      }
+    },
+    {
+      "id": "pantremenos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "женатый / замужем",
+      "transcription": "[пандрэмэ́нос / пандрэмэ́ни / пандрэмэ́но]",
+      "genders": {
+        "m": { "article": "ο", "word": "παντρεμένος" },
+        "f": { "article": "η", "word": "παντρεμένη" },
+        "n": { "article": "το", "word": "παντρεμένο" }
+      }
+    },
+    {
+      "id": "eleftheros",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "свободный, холостой",
+      "transcription": "[элэ́фθэрос / элэ́фθэри / элэ́фθэро]",
+      "genders": {
+        "m": { "article": "ο", "word": "ελεύθερος" },
+        "f": { "article": "η", "word": "ελεύθερη" },
+        "n": { "article": "το", "word": "ελεύθερο" }
+      }
+    },
+    {
+      "id": "xorismenos",
+      "category": "adjective",
+      "categoryLabel": "Прилагательное",
+      "ru": "разведённый / разведена",
+      "transcription": "[хоризмэ́нос / хоризмэ́ни / хоризмэ́но]",
+      "genders": {
+        "m": { "article": "ο", "word": "χωρισμένος" },
+        "f": { "article": "η", "word": "χωρισμένη" },
+        "n": { "article": "το", "word": "χωρισμένο" }
+      }
+    },
+    {
+      "id": "poios",
+      "category": "adjective",
+      "categoryLabel": "Вопросительное местоимение",
+      "ru": "какой / какая / какое (кто?)",
+      "transcription": "[пьос / пья / пьо]",
+      "genders": {
+        "m": { "article": "ο", "word": "ποιος" },
+        "f": { "article": "η", "word": "ποια" },
+        "n": { "article": "το", "word": "ποιο" }
+      },
+      "note": "Употребляется без артикля: Ποιος είναι; — Кто это?"
+    },
+
+    {
+      "id": "rotao",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "ρωτάω",
+      "ru": "спрашиваю (он спрашивает: αυτός ρωτάει)",
+      "transcription": "[рота́о]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός ρωτάει)"
+    },
+    {
+      "id": "ksekinaw",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "ξεκινάω",
+      "ru": "начинаю (он начинает: αυτός ξεκινάει)",
+      "transcription": "[ксэкина́о]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός ξεκινάει)"
+    },
+    {
+      "id": "pernao",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "περνάω",
+      "ru": "провожу время, прохожу",
+      "transcription": "[пэрна́о]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός περνάει)"
+    },
+    {
+      "id": "kano_parea",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "κάνω παρέα",
+      "ru": "дружу, общаюсь, провожу время вместе",
+      "transcription": "[ка́но парэ́а]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός κάνει παρέα)"
+    },
+    {
+      "id": "vgaino",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "βγαίνω",
+      "ru": "выхожу (он выходит: αυτός βγαίνει)",
+      "transcription": "[вгье́но]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός βγαίνει)"
+    },
+    {
+      "id": "pigaino",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "πηγαίνω",
+      "ru": "иду, хожу (для кофе/еды/напитка: για καφέ / για φαγητό / για ποτό)",
+      "transcription": "[пигье́но]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός πηγαίνει)"
+    },
+    {
+      "id": "leo",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "λέω",
+      "ru": "говорю, называю",
+      "transcription": "[ле́о]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός λέει)"
+    },
+    {
+      "id": "parousiazo",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "παρουσιάζω",
+      "ru": "представляю (в тетради: παρουσιάζεις — представляешь)",
+      "transcription": "[парусья́зо]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός παρουσιάζει)"
+    },
+    {
+      "id": "syzito",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "συζητάω / συζητώ",
+      "ru": "беседую, разговариваю, обсуждаю",
+      "transcription": "[сизита́о / сизито́]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός συζητάει)"
+    },
+    {
+      "id": "arxizo",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "αρχίζω",
+      "ru": "начинаю (он начинает: αυτός αρχίζει)",
+      "transcription": "[архи́зо]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός αρχίζει)"
+    },
+    {
+      "id": "teleiono",
+      "category": "verb",
+      "categoryLabel": "Глагол (ед. ч.)",
+      "greek": "τελειώνω",
+      "ru": "заканчиваю (он заканчивает: αυτός τελειώνει)",
+      "transcription": "[тэльо́но]",
+      "form": "Ед. число · 1-е л. (м.р. в 3-м л.: αυτός τελειώνει)"
+    },
+
+    {
+      "id": "se",
+      "category": "other",
+      "categoryLabel": "Местоимение",
+      "greek": "σε",
+      "ru": "тебя, тебе",
+      "transcription": "[сэ]"
+    },
+    {
+      "id": "ekei",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "εκεί",
+      "ru": "там",
+      "transcription": "[эки́]"
+    },
+    {
+      "id": "edo",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "εδώ",
+      "ru": "здесь",
+      "transcription": "[эδо́]"
+    },
+    {
+      "id": "ekso",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "έξω",
+      "ru": "снаружи, наружу, на улице",
+      "transcription": "[э́ксо]"
+    },
+    {
+      "id": "teleia_adv",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "τέλεια",
+      "ru": "отлично",
+      "transcription": "[тэ́лиа]"
+    },
+    {
+      "id": "panta",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "πάντα",
+      "ru": "всегда",
+      "transcription": "[па́нда]"
+    },
+    {
+      "id": "fetos",
+      "category": "other",
+      "categoryLabel": "Наречие",
+      "greek": "φέτος",
+      "ru": "в этом году",
+      "transcription": "[фэ́тос]"
+    },
+    {
+      "id": "ti",
+      "category": "other",
+      "categoryLabel": "Местоимение",
+      "greek": "τι",
+      "ru": "что? какой?",
+      "transcription": "[ти]"
+    },
+    {
+      "id": "i_or",
+      "category": "other",
+      "categoryLabel": "Союз",
+      "greek": "ή",
+      "ru": "или",
+      "transcription": "[и]"
+    },
+    {
+      "id": "omos",
+      "category": "other",
+      "categoryLabel": "Союз",
+      "greek": "όμως",
+      "ru": "однако, но",
+      "transcription": "[о́мос]"
+    },
+    {
+      "id": "xoris",
+      "category": "other",
+      "categoryLabel": "Предлог",
+      "greek": "χωρίς",
+      "ru": "без",
+      "transcription": "[хори́с]"
+    },
+    {
+      "id": "apenanti",
+      "category": "other",
+      "categoryLabel": "Предлог / Наречие",
+      "greek": "απέναντι",
+      "ru": "напротив",
+      "transcription": "[апэ́нанди]"
+    },
+    {
+      "id": "treis",
+      "category": "other",
+      "categoryLabel": "Числительное",
+      "greek": "τρεις / τρία",
+      "ru": "три (τρεις — для м. и ж. рода, τρία — для ср. рода)",
+      "transcription": "[трис / три́а]"
+    },
+    {
+      "id": "makria_apo",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "μακριά από",
+      "ru": "далеко от",
+      "transcription": "[макриа́ апо́]"
+    },
+    {
+      "id": "konta_sto",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "κοντά στο",
+      "ru": "рядом с, близко к",
+      "transcription": "[конда́ сто]"
+    },
+    {
+      "id": "mprosta_apo",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "μπροστά από",
+      "ru": "перед, впереди",
+      "transcription": "[броста́ апо́]"
+    },
+    {
+      "id": "piso_apo",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "πίσω από",
+      "ru": "за, позади",
+      "transcription": "[пи́со апо́]"
+    },
+    {
+      "id": "pano_sto",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "πάνω στο",
+      "ru": "на, над, сверху",
+      "transcription": "[па́но сто]"
+    },
+    {
+      "id": "kato_apo",
+      "category": "other",
+      "categoryLabel": "Предлог места",
+      "greek": "κάτω από",
+      "ru": "под, снизу",
+      "transcription": "[ка́то апо́]"
+    },
+    {
+      "id": "polla_filia",
+      "category": "other",
+      "categoryLabel": "Выражение",
+      "greek": "πολλά φιλιά",
+      "ru": "много поцелуев, крепко целую",
+      "transcription": "[пола́ филья́]"
+    }
+  ]
+}
