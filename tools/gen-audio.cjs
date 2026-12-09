@@ -27,39 +27,50 @@ function speakKeys(item) {
 const fileFor = (text) =>
   `audio/${crypto.createHash('sha1').update(text, 'utf8').digest('hex').slice(0, 12)}.mp3`;
 
-async function synth(text) {
-  const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
-  const tts = new MsEdgeTTS();
-  await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-  const { audioStream } = tts.toStream(text);
-  const chunks = [];
-  try {
-    await new Promise((resolve, reject) => {
-      audioStream.on('data', (c) => chunks.push(c));
-      audioStream.on('end', resolve);
-      audioStream.on('close', resolve);
-      audioStream.on('error', reject);
-    });
-  } finally {
-    tts.close();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Одно соединение на весь прогон: новое подключение на каждую фразу сервис часто
+// обрывает. После сбоя соединение пересоздаётся.
+let tts = null;
+async function connection() {
+  if (!tts) {
+    const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
+    tts = new MsEdgeTTS();
+    await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
   }
+  return tts;
+}
+function dropConnection() {
+  if (tts) {
+    try { tts.close(); } catch {}
+    tts = null;
+  }
+}
+
+async function synth(text) {
+  const { audioStream } = (await connection()).toStream(text);
+  const chunks = [];
+  await new Promise((resolve, reject) => {
+    audioStream.on('data', (c) => chunks.push(c));
+    audioStream.on('end', resolve); // только нормальное завершение (turn.end), не просто close
+    audioStream.on('error', reject);
+  });
   const buf = Buffer.concat(chunks);
   if (buf.length < 2000) throw new Error(`слишком короткое аудио (${buf.length} байт)`);
   return buf;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// Сервис Edge нестабилен: часто рвёт соединение без аудио, особенно при частых
-// запросах. Помогают паузы между попытками.
-async function synthWithRetry(text, tries = 6) {
+// Сервис Edge нестабилен: часто рвёт соединение без аудио («no turn.end received»).
+// Сбой приходит быстро, поэтому повторяем с короткими паузами и новым соединением.
+async function synthWithRetry(text, tries = 10) {
   for (let i = 1; ; i++) {
     try {
       return await synth(text);
     } catch (e) {
+      dropConnection();
       if (i >= tries) throw e;
       console.warn(`Повтор ${i} для «${text}»: ${e.message}`);
-      await sleep(10000 * i);
+      await sleep(Math.min(2000 * i, 15000));
     }
   }
 }
@@ -75,13 +86,29 @@ async function main() {
   console.log(`Не хватает ${missing.length}:`, missing);
   if (process.argv.includes('--check')) return process.exit(1);
 
+  const failed = [];
   for (const text of missing) {
+    let buf;
+    try {
+      buf = await synthWithRetry(text);
+    } catch (e) {
+      // Не валим весь прогон из-за одной фразы: пропускаем, её подберёт следующий запуск.
+      console.warn(`Пропущено «${text}»: ${e.message}`);
+      failed.push(text);
+      await sleep(30000);
+      continue;
+    }
     const rel = fileFor(text);
-    fs.writeFileSync(path.join(ROOT, rel), await synthWithRetry(text));
+    fs.writeFileSync(path.join(ROOT, rel), buf);
     manifest[text] = rel;
     fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
     console.log(`${rel}  ${text}`);
-    await sleep(3000);
+    await sleep(500);
+  }
+  dropConnection();
+  if (failed.length) {
+    console.error(`Не удалось озвучить ${failed.length}; перезапусти npm run audio:`, failed);
+    process.exit(1);
   }
 }
 
