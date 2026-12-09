@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>μου, σου, του… — Греческий язык</title>
+  <link rel="stylesheet" href="./css/lesson.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="./index.html">← Ко всем урокам</a><br />
+      <div class="badge">Νέα Ελληνικά · Урок 4</div>
+      <h1>Мой, твой, его: <em>μου, σου, του…</em></h1>
+      <p class="subtitle">
+        Притяжательные местоимения (<em>το σπίτι μου</em> — мой дом), второе ударение (<em>το τηλέφωνό μου</em>) и короткие местоимения <em>με, σε, τον, τη</em> в выражениях вроде <em>Πώς σε λένε;</em>. Нажмите на любое греческое слово, чтобы услышать его.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="load-error" id="loadError" hidden></div>
+
+    <section class="card">
+      <h2>Главное правило</h2>
+      <div class="note-box">
+        <ul class="rule-list" style="margin: 0;">
+          <li>Местоимение ставится <strong>после существительного</strong>, а артикль остаётся: <span class="speakable" lang="el" data-speak="ο φίλος μου">ο φίλος <strong>μου</strong></span> — дословно «друг мой».</li>
+          <li>Оно <strong>не меняется</strong> по роду и числу того, чем владеют: <span class="speakable" lang="el" data-speak="ο φίλος μου">ο φίλος μου</span>, <span class="speakable" lang="el" data-speak="η μητέρα μου">η μητέρα μου</span>, <span class="speakable" lang="el" data-speak="τα παιδιά μου">τα παιδιά μου</span>.</li>
+          <li>Важен только <strong>владелец</strong>: <strong>του</strong> — его (он или оно), <strong>της</strong> — её, <strong>τους</strong> — их.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Таблица: кто владелец</h2>
+      <div class="controls">
+        <div class="tabs" id="nounTabs"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="translitToggle" checked /> Транскрипция</label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Число и лицо</th><th>Кто</th><th>Местоимение</th><th>Пример</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="possBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Второе ударение</h2>
+      <div class="note-box" style="margin-bottom: 1rem;">
+        Если у слова ударение на <strong>третьем слоге от конца</strong>, перед местоимением на последний слог ставится <strong>второе ударение</strong>: <em>το τηλέφωνο</em> → <em>το τηλέφωνό μου</em>. Если ударение ближе к концу, ничего не меняется: <em>ο πατέρας μου</em>.
+      </div>
+      <div class="grid-2">
+        <div class="gender-card">
+          <h3><span>Второе ударение</span><span class="muted" style="font-size:0.82rem; font-weight:500;">τηλέφωνό μου</span></h3>
+          <div id="stressExamples"></div>
+        </div>
+        <div class="gender-card">
+          <h3><span>Без изменений</span><span class="muted" style="font-size:0.82rem; font-weight:500;">πατέρας μου</span></h3>
+          <div id="stressContrast"></div>
+          <h3 style="margin-top: 1rem;"><span>С прилагательным</span></h3>
+          <p class="muted" style="margin: 0 0 0.3rem; font-size: 0.9rem;">Местоимение часто встаёт сразу после прилагательного:</p>
+          <div id="adjectiveExample"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Мини-диалоги</h2>
+      <div class="grid-2" id="dialog"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Меня, тебя, его: <em>με, σε, τον, τη…</em></h2>
+      <div class="note-box" style="margin-bottom: 1rem;">
+        Похожие короткие слова отвечают на вопрос «кого?» и стоят <strong>перед глаголом</strong>: <span class="speakable" lang="el" data-speak="Πώς σε λένε;">Πώς <strong>σε</strong> λένε;</span> — «Как тебя зовут?», дословно «как тебя называют?». Не путайте: <em>με λένε</em> (меня зовут), но <em>το όνομά μου</em> (моё имя). Имя после <em>λένε</em> теряет -ς: <em>ο Νίκος</em> → <em>Τον λένε Νίκο</em>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Кто</th><th>Кого?</th><th>Пример</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="objectBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Тренажёр: переведи на греческий</h2>
+      <div class="quiz-box">
+        <div class="quiz-prompt" id="quizPrompt"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <span id="quizFeedback" class="muted">Выберите правильный вариант.</span>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <span id="quizScore">Счёт: 0 / 0</span>
+            <button class="next-btn" id="nextQuizBtn">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Шпаргалка для изучения новогреческого языка · Озвучка — готовые греческие аудиозаписи (<code>el-GR</code>).
+  </footer>
+
+  <script src="./js/speak.js"></script>
+  <script src="./js/quiz.js"></script>
+  <script src="./js/possessive.js"></script>
+</body>
+</html>

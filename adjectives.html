@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прилагательные — Греческий язык</title>
+  <link rel="stylesheet" href="./css/lesson.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="./index.html">← Ко всем урокам</a><br />
+      <div class="badge">Νέα Ελληνικά · Урок 3</div>
+      <h1>Прилагательные: род, согласование, число</h1>
+      <p class="subtitle">
+        Как прилагательное меняется по родам (<em>καλός — καλή — καλό</em>), два типа окончаний и исключения, согласование с существительным и множественное число. Нажмите на любое греческое слово, чтобы услышать его.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="load-error" id="loadError" hidden></div>
+
+    <section class="card">
+      <h2>Главное правило</h2>
+      <div class="note-box">
+        <p style="margin-top: 0;">
+          Прилагательное <strong>согласуется с существительным в роде и числе</strong>: <span class="speakable" data-speak="ο καλός φίλος">ο καλ<span class="ending">ός</span> φίλος</span>, <span class="speakable" data-speak="η καλή φίλη">η καλ<span class="ending">ή</span> φίλη</span>, <span class="speakable" data-speak="το καλό παιδί">το καλ<span class="ending">ό</span> παιδί</span>.
+        </p>
+        <ul class="rule-list" style="margin-bottom: 0;">
+          <li><span class="gender-pill g-m">м. р.</span> окончание <strong>-ος</strong>, артикль <strong>ο</strong></li>
+          <li><span class="gender-pill g-f">ж. р.</span> окончание <strong>-η</strong> или <strong>-α</strong>, артикль <strong>η</strong></li>
+          <li><span class="gender-pill g-n">ср. р.</span> окончание <strong>-ο</strong>, артикль <strong>το</strong></li>
+          <li>Ударение во всех трёх формах остаётся на том же слоге: <em>όμορφος — όμορφη — όμορφο</em>, <em>καλός — καλή — καλό</em>.</li>
+          <li>Прилагательное стоит <strong>между артиклем и существительным</strong> (<em>ο καλός φίλος</em>) или после <em>είναι</em> (<em>ο φίλος είναι καλός</em>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Два типа окончаний и исключения</h2>
+      <div class="controls">
+        <p class="muted" style="margin: 0;">Все прилагательные из словаря. Нажмите на форму, чтобы услышать её, или на 🔊 — все три формы подряд.</p>
+        <div class="toggles">
+          <label><input type="checkbox" id="translitToggle" checked /> Транскрипция</label>
+        </div>
+      </div>
+      <div id="typeTables"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Согласование с существительным</h2>
+      <p class="muted" style="margin-top: 0;">Артикль, прилагательное и существительное стоят в одном роде.</p>
+      <div class="grid-2" id="agreementGrid"></div>
+
+      <h3 class="type-title">После глагола είναι</h3>
+      <p class="muted" style="margin-top: 0;">Прилагательное и после <em>είναι</em> берёт род подлежащего (подробнее — в уроке 1).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Род</th><th>Греческий</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="predicateBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Множественное число</h2>
+      <p class="muted" style="margin-top: 0;">У обоих типов окончания во множественном числе одинаковые. Артикль: <strong>οι</strong> для мужского и женского рода, <strong>τα</strong> для среднего.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Род</th><th>Ед. число</th><th>Мн. число</th></tr>
+          </thead>
+          <tbody id="pluralEndings"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top: 1rem;">
+        <table>
+          <thead>
+            <tr><th>Ед. число</th><th>Мн. число</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="pluralExamples"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Пары противоположностей</h2>
+      <div class="pairs" id="opposites"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Тренажёр: выбери правильную форму</h2>
+      <div class="quiz-box">
+        <div class="quiz-prompt" id="quizPrompt"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <span id="quizFeedback" class="muted">Выберите форму, которая подходит по роду.</span>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <span id="quizScore">Счёт: 0 / 0</span>
+            <button class="next-btn" id="nextQuizBtn">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Шпаргалка для изучения новогреческого языка · Озвучка — готовые греческие аудиозаписи (<code>el-GR</code>).
+  </footer>
+
+  <script src="./js/speak.js"></script>
+  <script src="./js/quiz.js"></script>
+  <script src="./js/adjectives.js"></script>
+</body>
+</html>

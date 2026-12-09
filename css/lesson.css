@@ -1,0 +1,448 @@
+/* Общие стили страниц-уроков (вынесены из eimai.html). Подключаются в новых уроках. */
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4fc;
+  --ink: #172336;
+  --muted: #5a6a82;
+  --border: #dce5f2;
+  --aegean: #1558b0;
+  --aegean-dark: #0e3f82;
+  --aegean-light: #e6f0ff;
+  --masc: #1d4ed8;
+  --masc-bg: #eff6ff;
+  --fem: #be185d;
+  --fem-bg: #fdf2f8;
+  --neut: #0f766e;
+  --neut-bg: #f0fdfa;
+  --accent: #d97706;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(21, 88, 176, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+header {
+  background: linear-gradient(135deg, var(--aegean-dark), var(--aegean));
+  color: #fff;
+  padding: 2.2rem 1.25rem 2rem;
+  border-bottom: 4px solid #7ab3ff;
+}
+
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.65rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 68ch;
+  font-size: 1.02rem;
+}
+
+main {
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.28rem;
+  color: var(--aegean-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.note-box {
+  background: var(--surface-soft);
+  border-left: 4px solid var(--aegean);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  font-size: 0.96rem;
+}
+
+.note-box strong {
+  color: var(--aegean-dark);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0.52rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--aegean);
+  color: var(--aegean);
+}
+
+.tab-btn.active {
+  background: var(--aegean);
+  border-color: var(--aegean);
+  color: #fff;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.72rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  background: #f2f6fc;
+  color: var(--aegean-dark);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.greek {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.greek .verb {
+  color: var(--aegean);
+}
+
+.translit {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+.hidden-translit .translit {
+  display: none;
+}
+
+.speak-btn {
+  background: var(--aegean-light);
+  color: var(--aegean-dark);
+  border: 1px solid #c6dcff;
+  border-radius: 8px;
+  padding: 0.3rem 0.58rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.speak-btn:hover {
+  background: #d2e4ff;
+}
+
+.gender-pill {
+  display: inline-block;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+
+.g-m { background: var(--masc-bg); color: var(--masc); }
+.g-f { background: var(--fem-bg); color: var(--fem); }
+.g-n { background: var(--neut-bg); color: var(--neut); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.gender-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: #fcfdff;
+}
+
+.gender-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.04rem;
+  color: var(--aegean-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.52rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.row-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.quiz-box {
+  background: #f9fbff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.quiz-prompt {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+}
+
+.opt-btn {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--aegean);
+  background: var(--aegean-light);
+}
+
+.opt-btn.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.opt-btn.wrong {
+  background: var(--err-bg);
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.quiz-footer {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.next-btn {
+  background: var(--aegean);
+  color: #fff;
+  border: none;
+  padding: 0.52rem 1rem;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.next-btn:hover {
+  background: var(--aegean-dark);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-bottom: 2rem;
+}
+
+/* --- Дополнения для уроков 3+ --- */
+.back-link {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.ending {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.word-m .ending { color: var(--masc); }
+.word-f .ending { color: var(--fem); }
+.word-n .ending { color: var(--neut); }
+
+.speakable {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0 0.15rem;
+}
+
+.speakable:hover {
+  background: var(--aegean-light);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rule-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.rule-list li {
+  margin-bottom: 0.35rem;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.6rem;
+}
+
+.pair {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  background: #fcfdff;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.pair .vs {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.type-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 1.2rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--aegean-dark);
+}
+
+.type-title:first-of-type {
+  margin-top: 0;
+}
+
+.load-error {
+  background: var(--err-bg);
+  color: var(--err);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+}

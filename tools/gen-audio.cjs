@@ -1,5 +1,6 @@
-// Генерирует недостающие MP3 для vocab.json голосом el-GR-AthinaNeural
-// и дописывает их в audio/manifest.json.
+// Генерирует недостающие MP3 голосом el-GR-AthinaNeural и дописывает их в
+// audio/manifest.json. Источники фраз: vocab.json (правила ключей как в vocab.html)
+// и все data/*.json — там озвучивается каждая строка в поле "el" на любой глубине.
 // Запуск из корня репозитория: npm install && npm run audio
 // Флаг --check: только показать, каких файлов не хватает, ничего не генерируя.
 
@@ -22,6 +23,26 @@ function speakKeys(item) {
     return [...forms, forms.join('. ')];
   }
   return [(item.greek || '').replace(/\s*\/\s*/g, ', ').trim()].filter(Boolean);
+}
+
+// Все строки из полей "el" в data/*.json (данные уроков 3+).
+function dataKeys() {
+  const dir = path.join(ROOT, 'data');
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'el' && typeof x === 'string') out.push(x.trim());
+        else walk(x);
+      }
+    }
+  };
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  }
+  return out.filter(Boolean);
 }
 
 const fileFor = (text) =>
@@ -79,10 +100,10 @@ async function main() {
   const vocab = JSON.parse(fs.readFileSync(path.join(ROOT, 'vocab.json'), 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 
-  const wanted = [...new Set(vocab.items.flatMap(speakKeys))];
+  const wanted = [...new Set([...vocab.items.flatMap(speakKeys), ...dataKeys()])];
   const missing = wanted.filter((k) => !manifest[k] || !fs.existsSync(path.join(ROOT, manifest[k])));
 
-  if (!missing.length) return console.log('Все слова из vocab.json уже озвучены.');
+  if (!missing.length) return console.log('Все фразы из vocab.json и data/ уже озвучены.');
   console.log(`Не хватает ${missing.length}:`, missing);
   if (process.argv.includes('--check')) return process.exit(1);
 
