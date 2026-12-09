@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Глаголы: настоящее время — Греческий язык</title>
+  <link rel="stylesheet" href="./css/lesson.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="./index.html">← Ко всем урокам</a><br />
+      <div class="badge">Νέα Ελληνικά · Урок 5</div>
+      <h1>Глаголы: настоящее время (<em>Ενεστώτας</em>)</h1>
+      <p class="subtitle">
+        Две группы спряжения: <em>δουλεύω — δουλεύεις</em> (1-я) и <em>μιλάω — μιλάς</em>, <em>μπορώ — μπορείς</em> (2-я). Как по ударению понять группу, спряжение всех глаголов из словаря и тренажёр. Нажмите на любое греческое слово, чтобы услышать его.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="load-error" id="loadError" hidden></div>
+
+    <section class="card">
+      <h2>Главное правило</h2>
+      <div class="note-box">
+        <ul class="rule-list" style="margin: 0;">
+          <li>Глагол меняет <strong>окончание по лицу и числу</strong>: <span class="speakable" lang="el" data-speak="εγώ δουλεύω">δουλεύ<span class="ending">ω</span></span> — я работаю, <span class="speakable" lang="el" data-speak="εσύ δουλεύεις">δουλεύ<span class="ending">εις</span></span> — ты работаешь.</li>
+          <li>Местоимение обычно <strong>не говорят</strong>: окончание и так показывает лицо. <span class="speakable" lang="el" data-speak="Δουλεύω στην Ελλάδα.">Δουλεύω στην Ελλάδα.</span> — Я работаю в Греции.</li>
+          <li>Инфинитива нет: в словаре глагол стоит в форме <strong>«я …»</strong> (<em>δουλεύω</em> — «работать», дословно «работаю»).</li>
+          <li>Группу видно по <strong>ударению</strong>: не на окончании — 1-я группа (<em>δουλεύω</em>), на окончании — 2-я (<em>μιλάω, μπορώ</em>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Образцы спряжения</h2>
+      <div class="controls">
+        <div class="tabs" id="modelTabs"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="translitToggle" checked /> Транскрипция</label>
+        </div>
+      </div>
+      <p class="muted" id="modelRule" style="margin-top: 0;"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Число и лицо</th><th>Местоимение</th><th>Форма</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="modelBody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="modelAlt" style="margin-bottom: 0;"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Окончания трёх типов рядом</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Лицо</th><th>1-я группа<br /><span class="muted" style="font-weight:400;">δουλεύω</span></th><th>2-я, тип А<br /><span class="muted" style="font-weight:400;">μιλάω</span></th><th>2-я, тип Б<br /><span class="muted" style="font-weight:400;">μπορώ</span></th></tr>
+          </thead>
+          <tbody id="endingsBody"></tbody>
+        </table>
+      </div>
+      <div class="note-box" style="margin-top: 1rem;">
+        <strong>Как отличить тип А от типа Б?</strong> По форме «ты»: <em>μιλ<b>άς</b></em> (тип А, на -άω) и <em>μπορ<b>είς</b></em> (тип Б, только -ώ). Если глагол можно сказать на -άω (<em>μιλάω, ρωτάω</em>), это тип А.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Спряжение глаголов из словаря</h2>
+      <div class="controls">
+        <label class="muted">Глагол:
+          <select id="verbSelect" style="font-size: 1rem; padding: 0.35rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); margin-left: 0.4rem;"></select>
+        </label>
+        <span id="verbInfo" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Число и лицо</th><th>Форма</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="verbBody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="verbAlt" style="margin-bottom: 0;"></p>
+    </section>
+
+    <section class="card">
+      <h2>4. Особые глаголы</h2>
+      <p class="muted" style="margin-top: 0;" id="specialRule"></p>
+      <div class="grid-2" id="specialGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Примеры из тетради</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Греческий</th><th>Перевод</th><th>Звук</th></tr>
+          </thead>
+          <tbody id="examplesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Тренажёр</h2>
+      <div class="quiz-box">
+        <div class="quiz-prompt" id="quizPrompt"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <span id="quizFeedback" class="muted">Выберите правильный вариант.</span>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <span id="quizScore">Счёт: 0 / 0</span>
+            <button class="next-btn" id="nextQuizBtn">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Шпаргалка для изучения новогреческого языка · Озвучка — готовые греческие аудиозаписи (<code>el-GR</code>).
+  </footer>
+
+  <script src="./js/speak.js"></script>
+  <script src="./js/quiz.js"></script>
+  <script src="./js/verbs.js"></script>
+</body>
+</html>
